@@ -1,0 +1,1 @@
+SELECT Name, Event_Id__c, Event_Type__c, Order_External_Id__c, Processed__c, Retry_Count__c, Error__c FROM External_Events__c ORDER BY CreatedDate, Name

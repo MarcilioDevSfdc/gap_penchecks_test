@@ -1,0 +1,15 @@
+{
+  "orgName": "Penchecks Company",
+  "edition": "Developer",
+  "language": "en_US",
+  "country": "US",
+  "features": ["EnableSetPasswordInApi"],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "mobileSettings": {
+      "enableS1EncryptedStoragePref2": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+SELECT External_Id__c, Friendly_Id__c, Status__c, Last_Event_Id__c, Account__r.External_Id__c, (SELECT Line_Id__c, Status__c FROM External_Order_Items__r) FROM External_Order__c ORDER BY External_Id__c

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets the Orders Webhook site guest user call the webhook and mock REST classes</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Orders Webhook Guest</label>
+    <classAccesses><apexClass>SubscriptionAPI</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OrdersApiMock</apexClass><enabled>true</enabled></classAccesses>
+</PermissionSet>

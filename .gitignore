@@ -8,6 +8,7 @@
 .localdevserver/
 deploy-options.json
 .localdev
+.notes/
 
 # LWC VSCode autocomplete
 **/lwc/jsconfig.json
@@ -37,3 +38,9 @@ sfca_results.json
 
 # Local environment variables
 .env
+
+
+#Setup metadata
+force-app/main/default/customMetadata/Orders_Integration_Setting.Default.md-meta.xml
+#Setup remote site
+force-app/main/default/remoteSiteSettings/Orders_API.remoteSite-meta.xml
