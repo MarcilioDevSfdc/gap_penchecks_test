@@ -39,6 +39,24 @@ Questions I would have raised with the product owner or the API team before buil
 
 **Assumption:** I assume the `subscriptionId` in the test data is just a sample value and not a real one, so I store it for traceability but do not rely on it.
 
+### 6. Endpoint exposure: public Site or authenticated Apex REST?
+
+**Question:** Should the webhook endpoint be public, through a Salesforce Site, or authenticated, through an Apex REST endpoint that needs a Salesforce login?
+
+**Decision:** I chose a **public Site endpoint** protected by the `Orders-Signature` header (an HMAC-SHA256 of the raw request body).
+
+**Why:**
+
+- We do not control the system that sends the events. According to the spec, it can only send a signature header, so it cannot go through an OAuth login.
+- If we controlled both sides, I would prefer an authenticated endpoint with a External Client App. That allows tighter restrictions on the connection, such as OAuth scopes, IP ranges and a dedicated integration user.
+- Since that is not possible here, a public Site with a header-based signature check is an acceptable choice.
+
+**How the risk is reduced:**
+
+- The signature is checked on the raw body before anything is saved. A request with a missing or wrong signature gets a 401, saves nothing, and sends an alert email.
+- The site guest user can only run the webhook and mock Apex classes, through the `Orders_Webhook_Guest` permission set.
+- The signature only proves that the caller knows the shared secret, not who the caller is. I did not add IP filtering or rate limiting.
+
 ### Not covered in this version
 
 - **Error logging:** A dedicated log object, or an app such as Nebula Logger, could be used to store errors. For now, errors are kept on the event record itself.
